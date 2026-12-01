@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dwa Krzesełka — makieta sklepu</title>
+<link rel="icon" href="assets/mono-brown.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F3; --cream:#F4EEE4; --sand:#E8DFD1; --line:#E2D8C9;
+  --ink:#2B2521; --muted:#7A6E64; --brown:#4A3428; --bordo:#6E1F2B; --bordo-2:#8A2A38;
+  --gold:#B08D57; --sage:#7C8B74; --ok:#4F7A5A; --warn:#B5762A;
+  --serif:'Cormorant Garamond', Georgia, serif; --sans:'Jost', system-ui, sans-serif;
+  --max:1280px; --r:2px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.01em;line-height:1.1}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;border-radius:var(--r);transition:.2s}
+.btn-dark{background:var(--brown);color:#fff}.btn-dark:hover{background:var(--ink)}
+.btn-bordo{background:var(--bordo);color:#fff}.btn-bordo:hover{background:var(--bordo-2)}
+.btn-line{border:1px solid currentColor}.btn-line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-white{background:#fff;color:var(--ink)}.btn-white:hover{background:var(--cream)}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+
+/* topbar + header */
+.topbar{background:var(--brown);color:#EFE6DA;font-size:12px;letter-spacing:.06em}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:16px}
+.topbar b{font-weight:500;color:#fff}
+.mode-pill{background:var(--gold);color:#fff;padding:2px 10px;border-radius:20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+header.site{position:sticky;top:0;z-index:40;background:rgba(251,248,243,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:86px}
+.hdr .logo img{height:54px}
+.search{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);max-width:260px;padding:6px 0;color:var(--muted)}
+.search input{border:0;background:none;outline:0;width:100%;font-size:14px}
+.icons{display:flex;justify-content:flex-end;gap:22px;align-items:center}
+.icon-btn{position:relative;display:flex;align-items:center;gap:8px;font-size:13px}
+.badge{position:absolute;top:-8px;right:-10px;background:var(--bordo);color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+nav.main{border-top:1px solid var(--line)}
+nav.main ul{list-style:none;display:flex;justify-content:center;gap:34px}
+nav.main li{position:relative}
+nav.main a.top{display:block;white-space:nowrap;padding:14px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+nav.main a.top:hover,nav.main a.top.on{color:var(--bordo)}
+nav.main a.xmas{color:var(--bordo)}
+.mega{position:absolute;left:50%;transform:translateX(-50%);top:100%;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 40px rgba(43,37,33,.08);padding:28px 32px;display:none;gap:40px;min-width:520px;z-index:50}
+nav.main li:hover .mega{display:flex}
+.mega h4{font-family:var(--serif);font-size:20px;font-weight:500;margin-bottom:10px}
+.mega a{display:block;font-size:14px;padding:4px 0;color:var(--muted)}.mega a:hover{color:var(--ink)}
+.mega .promo{width:200px}
+.mega .promo img{height:120px;width:100%;object-fit:cover;margin-bottom:8px}
+
+/* hero */
+.hero{position:relative;height:620px;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,20,18,.72) 0%,rgba(38,20,18,.35) 45%,rgba(0,0,0,0) 75%)}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:560px}
+.hero h1{font-size:72px;font-weight:400;margin:14px 0 18px}
+.hero h1 i{font-style:italic;color:#F1D9B5}
+.hero p{font-size:17px;font-weight:300;opacity:.92;max-width:440px;margin-bottom:30px}
+.hero .eyebrow{color:#EFD9BE}
+
+/* sections */
+section.s{padding:90px 0}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:38px;gap:20px}
+.s-head h2{font-size:44px}
+.usp{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.usp div{padding:22px 18px;text-align:center;font-size:13px;color:var(--muted);border-right:1px solid var(--line)}
+.usp div:last-child{border-right:0}
+.usp b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--cream);display:flex;align-items:flex-end;padding:22px}
+.cat .art{position:absolute;inset:0;display:grid;place-items:center;transition:transform .6s}
+.cat:hover .art{transform:scale(1.05)}
+.cat .lbl{position:relative;background:var(--paper);padding:12px 18px;width:100%;display:flex;justify-content:space-between;align-items:center}
+.cat .lbl span{font-family:var(--serif);font-size:22px}
+.cat .lbl small{font-size:11px;color:var(--muted);letter-spacing:.1em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.col-card .ph{aspect-ratio:4/5;overflow:hidden;position:relative}
+.col-card .ph .art{position:absolute;inset:0;transition:transform .6s}
+.col-card:hover .ph .art{transform:scale(1.04)}
+.col-card h3{font-size:28px;margin:16px 0 6px}
+.col-card p{color:var(--muted);font-size:14px;margin-bottom:10px}
+.trend-tabs{display:flex;gap:26px;margin-bottom:26px}
+.trend-tabs button{font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:6px;color:var(--muted);border-bottom:1px solid transparent}
+.trend-tabs button.on{color:var(--ink);border-color:var(--ink)}
+
+/* product card */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px}
+.pc{position:relative;cursor:pointer}
+.pc .ph{aspect-ratio:1;background:var(--cream);position:relative;overflow:hidden}
+.pc .ph .art{position:absolute;inset:0;transition:transform .5s}
+.pc:hover .ph .art{transform:scale(1.05)}
+.pc .tag{position:absolute;top:12px;left:12px;background:var(--paper);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px}
+.pc .tag.new{background:var(--bordo);color:#fff}
+.pc .quick{position:absolute;left:12px;right:12px;bottom:12px;opacity:0;transform:translateY(8px);transition:.25s}
+.pc:hover .quick{opacity:1;transform:none}
+.pc .quick button{width:100%;background:var(--paper);padding:11px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.pc .quick button:hover{background:var(--brown);color:#fff}
+.pc .code{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:12px}
+.pc .nm{font-size:15px;margin:3px 0 6px;line-height:1.35}
+.price{font-family:var(--serif);font-size:21px;font-weight:500}
+.price small{font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.06em;margin-left:6px}
+.price .old{color:var(--muted);text-decoration:line-through;font-size:16px;margin-left:8px}
+.stock{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--ok)}
+.stock:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stock.low{color:var(--warn)}.stock.out{color:#a33}
+.pack{font-size:11px;color:var(--brown);background:var(--cream);display:inline-block;padding:2px 8px;margin-top:6px}
+
+/* showroom, b2b band, story */
+.showroom{display:grid;grid-template-columns:1.1fr 1fr;background:var(--cream)}
+.showroom .ph{min-height:460px;position:relative;overflow:hidden}
+.showroom .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.showroom .tx{padding:70px 64px;display:flex;flex-direction:column;justify-content:center}
+.showroom h2{font-size:46px;margin:12px 0 18px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;font-size:14px;margin:18px 0 28px}
+.hours span:nth-child(odd){color:var(--muted)}
+.b2b-band{background:var(--brown);color:#F2E9DD}
+.b2b-band .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;padding:80px 24px;align-items:center}
+.b2b-band h2{font-size:48px;color:#fff;margin:12px 0 16px}
+.b2b-band .eyebrow{color:#D9C2A0}
+.b2b-list{list-style:none;display:grid;gap:14px}
+.b2b-list li{display:flex;gap:14px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+.b2b-list li b{font-family:var(--serif);font-size:22px;font-weight:500;color:#F1D9B5;min-width:34px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story .quote{font-family:var(--serif);font-size:34px;font-style:italic;line-height:1.25;color:var(--brown)}
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.insta div{aspect-ratio:1;overflow:hidden;position:relative}
+
+/* footer */
+footer{background:#241B17;color:#CDBFAF;padding:70px 0 30px;font-size:14px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
+footer h5{font-family:var(--serif);font-size:20px;font-weight:500;color:#fff;margin-bottom:14px}
+footer a{display:block;padding:3px 0;color:#CDBFAF}footer a:hover{color:#fff}
+.news{display:flex;border-bottom:1px solid #6b5a4d;margin-top:10px}
+.news input{background:none;border:0;outline:0;padding:10px 0;flex:1;color:#fff}
+.legal{border-top:1px solid #3e322b;margin-top:50px;padding-top:22px;display:flex;justify-content:space-between;font-size:12px;color:#8f8073}
+
+/* listing */
+.crumbs{font-size:12px;color:var(--muted);padding:22px 0;letter-spacing:.04em}
+.crumbs a:hover{color:var(--ink)}
+.cat-head{padding:10px 0 34px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.cat-head h1{font-size:56px}
+.cat-head p{color:var(--muted);max-width:520px;margin-top:10px}
+.listing{display:grid;grid-template-columns:240px 1fr;gap:44px;padding:34px 0 90px}
+.filters h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin:0 0 12px}
+.fgroup{padding:0 0 22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.fopt{display:flex;align-items:center;gap:10px;font-size:14px;padding:4px 0;color:var(--muted);cursor:pointer}
+.fopt input{accent-color:var(--brown)}
+.fopt.on{color:var(--ink)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);outline-offset:2px}
+.sw button.on{outline:1.5px solid var(--ink)}
+.subcats{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);padding:7px 14px;font-size:13px;background:var(--paper)}
+.chip.on,.chip:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:13px;color:var(--muted)}
+.toolbar select{border:1px solid var(--line);background:var(--paper);padding:8px 12px}
+.listing .grid{grid-template-columns:repeat(3,1fr)}
+
+/* product page */
+.pp{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;padding:10px 0 80px}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:14px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{aspect-ratio:1;background:var(--cream);border:1px solid transparent;position:relative;overflow:hidden}
+.thumbs button.on{border-color:var(--ink)}
+.mainimg{aspect-ratio:1;background:var(--cream);position:relative;overflow:hidden}
+.pinfo h1{font-size:44px;margin:8px 0 12px}
+.pinfo .meta{font-size:12px;color:var(--muted);letter-spacing:.06em;display:flex;gap:18px;flex-wrap:wrap}
+.pinfo .price{font-size:34px;margin:22px 0 4px}
+.b2b-note{background:var(--cream);border-left:3px solid var(--gold);padding:12px 16px;font-size:13px;margin:16px 0}
+.qty{display:flex;align-items:center;border:1px solid var(--line);height:50px}
+.qty button{width:46px;height:100%;font-size:18px}
+.qty input{width:56px;text-align:center;border:0;background:none;outline:0}
+.buy{display:flex;gap:12px;margin:22px 0}
+.buy .btn{flex:1}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 26px;font-size:14px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:24px 0}
+.facts span:nth-child(odd){color:var(--muted)}
+.acc details{border-bottom:1px solid var(--line);padding:16px 0}
+.acc summary{cursor:pointer;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;list-style:none;display:flex;justify-content:space-between}
+.acc summary:after{content:"+";font-size:18px;font-weight:300}
+.acc details[open] summary:after{content:"–"}
+.acc p{color:var(--muted);font-size:14px;margin-top:12px}
+.ship-mini{display:grid;gap:8px;font-size:13px;color:var(--muted);margin-top:16px}
+.ship-mini div{display:flex;gap:10px;align-items:center}
+
+/* cart drawer + cart page */
+.overlay{position:fixed;inset:0;background:rgba(36,27,23,.4);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100%;background:var(--paper);z-index:90;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}
+.drawer .dh h3{font-size:26px}
+.drawer .db{flex:1;overflow:auto;padding:10px 26px}
+.drawer .df{padding:22px 26px;border-top:1px solid var(--line);display:grid;gap:12px}
+.line{display:grid;grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .th{aspect-ratio:1;background:var(--cream);position:relative;overflow:hidden}
+.line .nm{font-size:14px;line-height:1.3}
+.line .sub{font-size:12px;color:var(--muted)}
+.mini-qty{display:inline-flex;border:1px solid var(--line);margin-top:6px}
+.mini-qty button{width:26px;height:26px}
+.mini-qty span{min-width:30px;text-align:center;line-height:26px;font-size:13px}
+.freebar{font-size:13px}
+.freebar .bar{height:4px;background:var(--sand);margin-top:8px}
+.freebar .bar i{display:block;height:100%;background:var(--sage);transition:width .4s}
+.sumrow{display:flex;justify-content:space-between;font-size:14px}
+.sumrow.total{font-family:var(--serif);font-size:24px;font-weight:500;padding-top:10px;border-top:1px solid var(--line)}
+.checkout{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;padding:20px 0 90px}
+.steps{display:flex;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+.steps b{color:var(--ink);font-weight:500}
+.box{border:1px solid var(--line);background:#fff;padding:26px;margin-bottom:18px}
+.box h3{font-size:24px;margin-bottom:16px}
+.opt{display:flex;align-items:center;gap:14px;border:1px solid var(--line);padding:14px 16px;margin-bottom:10px;cursor:pointer;font-size:14px}
+.opt.on{border-color:var(--ink);background:var(--paper)}
+.opt .pr{margin-left:auto;font-weight:500}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form input,.form select{border:1px solid var(--line);padding:12px 14px;background:var(--paper);outline:0;width:100%}
+.form .full{grid-column:1/-1}
+.toggle{display:inline-flex;border:1px solid var(--line);margin-bottom:16px}
+.toggle button{padding:9px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.toggle button.on{background:var(--ink);color:#fff}
+
+/* b2b page + story page */
+.pagehero{position:relative;height:380px;color:#fff;overflow:hidden}
+.pagehero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pagehero:after{content:"";position:absolute;inset:0;background:rgba(36,22,18,.55)}
+.pagehero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.pagehero h1{font-size:62px;margin-top:12px}
+.pagehero .eyebrow{color:#EAD7BD}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.feat{border-top:1px solid var(--ink);padding-top:20px}
+.feat b{font-family:var(--serif);font-size:42px;font-weight:400;color:var(--gold);display:block;line-height:1}
+.feat h3{font-size:26px;margin:12px 0 8px}
+.feat p{color:var(--muted);font-size:14px}
+.timeline{border-left:1px solid var(--line);margin-left:10px}
+.timeline div{position:relative;padding:0 0 34px 34px}
+.timeline div:before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--gold)}
+.timeline span{font-size:12px;letter-spacing:.2em;color:var(--gold)}
+.timeline h3{font-size:28px;margin:4px 0 6px}
+.timeline p{color:var(--muted)}
+
+/* admin panel */
+.admin{background:#F1EDE7;min-height:100vh;font-size:14px}
+.admin .side{position:fixed;top:0;bottom:0;left:0;width:230px;background:#241B17;color:#CDBFAF;padding:24px 18px}
+.admin .side img{height:40px;margin:0 0 30px 6px}
+.admin .side a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:4px;font-size:14px}
+.admin .side a.on,.admin .side a:hover{background:#3a2d26;color:#fff}
+.admin .side .cnt{margin-left:auto;background:var(--bordo);color:#fff;font-size:11px;border-radius:10px;padding:0 7px}
+.admin .main{margin-left:230px;padding:28px 34px}
+.admin h1{font-family:var(--sans);font-size:24px;font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.kpi{background:#fff;border-radius:6px;padding:16px 18px;border:1px solid #E6DED3}
+.kpi small{color:var(--muted);font-size:12px}
+.kpi b{display:block;font-size:26px;font-weight:500;margin-top:4px}
+.kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
+.kcol{background:#E9E2D8;border-radius:6px;padding:10px}
+.kcol h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:4px 6px 10px;display:flex;justify-content:space-between}
+.kcard{background:#fff;border-radius:5px;padding:12px;margin-bottom:8px;border:1px solid #E6DED3;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.kcard .top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.kcard .who{font-weight:500;margin:4px 0}
+.kcard .b2b{font-size:10px;background:var(--gold);color:#fff;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.kcard .act{margin-top:10px;width:100%;background:var(--brown);color:#fff;padding:7px;border-radius:4px;font-size:12px}
+.kcard .act.alt{background:#fff;color:var(--brown);border:1px solid var(--brown)}
+.kcard .miss{background:#F7E7D7;color:#8a4b14;font-size:12px;border-radius:4px;padding:4px 8px;margin-top:8px}
+.panelgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:20px}
+.card{background:#fff;border-radius:6px;border:1px solid #E6DED3;padding:18px}
+.card h3{font-family:var(--sans);font-size:15px;font-weight:600;margin-bottom:12px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;color:var(--muted);font-weight:500;padding:6px 8px;border-bottom:1px solid #EEE6DB}
+table.t td{padding:8px;border-bottom:1px solid #F3EDE4}
+.pick{background:#fff;max-width:720px;margin:0 auto;padding:40px;border:1px solid #E6DED3}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;font-size:14px;z-index:120;border-radius:3px;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translate(-50%,10px)}}
+
+/* demo switcher */
+.demo{position:fixed;left:20px;bottom:20px;z-index:100;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.12);border-radius:30px;display:flex;padding:4px;font-size:12px;align-items:center}
+.demo span{padding:0 10px 0 12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.demo button{padding:8px 14px;border-radius:24px}
+.demo button.on{background:var(--brown);color:#fff}
+
+@media (max-width:980px){
+  .grid,.cats{grid-template-columns:repeat(2,1fr)}.cols,.three{grid-template-columns:1fr}
+  .listing,.pp,.checkout,.showroom,.story,.b2b-band .wrap,.panelgrid{grid-template-columns:1fr}
+  .listing .grid{grid-template-columns:repeat(2,1fr)}
+  .filters{display:none}.hero h1{font-size:48px}.hdr{grid-template-columns:auto 1fr;}
+  .hdr .searchcol{display:none} nav.main ul{gap:16px;overflow:auto;justify-content:flex-start;padding:0 16px}
+  .ft{grid-template-columns:1fr 1fr}.usp{grid-template-columns:1fr 1fr}.insta{grid-template-columns:repeat(3,1fr)}
+  .kanban{grid-template-columns:1fr}.admin .side{display:none}.admin .main{margin-left:0}.kpis{grid-template-columns:1fr 1fr}
+  .demo span{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .topbar .wrap>span:first-child{display:none}.topbar .wrap{justify-content:flex-end}
+  .hdr{height:70px}.hdr .logo img{height:42px}.icons{gap:14px}.icon-btn span{display:none}
+  .hero{height:560px}.hero h1{font-size:40px}.hero p{font-size:15px}.hero .in{max-width:100%}
+  .hero:after{background:linear-gradient(180deg,rgba(38,20,18,.35),rgba(38,20,18,.75))}
+  section.s{padding:56px 0}.s-head{flex-direction:column;align-items:flex-start}.s-head h2{font-size:32px}
+  .cat-head{flex-direction:column;align-items:flex-start}.cat-head h1{font-size:40px}
+  .pinfo h1{font-size:32px}.gal{grid-template-columns:1fr}.thumbs{flex-direction:row;order:2}.thumbs button{width:70px}
+  .showroom .tx{padding:40px 20px}.showroom h2,.b2b-band h2{font-size:34px}.pagehero h1{font-size:38px}.pagehero{height:300px}
+  .b2b-band .wrap{padding:56px 16px}.story .quote{font-size:26px}.form{grid-template-columns:1fr}
+  .grid,.listing .grid{gap:22px 12px}.pc .nm{font-size:13px}.price{font-size:18px}
+  .ft{grid-template-columns:1fr}.legal{flex-direction:column;gap:6px}
+  section.s.wrap[style] > div[style*="grid"]{grid-template-columns:1fr!important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const {useState, useEffect, useMemo} = React;
+
+/* ---------- ilustracje produktów (poglądowe) ---------- */
+const BG = {kremowy:'#EFE6D8', bialy:'#EEEAE3', zloty:'#EDE3D2', bordowy:'#EBDAD8', zielony:'#E1E5DA', czarny:'#E6E1DA', naturalny:'#ECE3D4', szary:'#E5E3DF', srebrny:'#E7E6E3', rozowy:'#EFE0DC'};
+const FG = {kremowy:'#D8C6A8', bialy:'#FFFFFF', zloty:'#C29A55', bordowy:'#7A2433', zielony:'#4E6A52', czarny:'#2B2521', naturalny:'#B8996E', szary:'#9A958E', srebrny:'#BFC0C2', rozowy:'#D9A9A0'};
+function Art({type, color='kremowy', v=0}){
+  const f = FG[color]||'#C8B79C', s='#4A3428', bg = BG[color]||'#EEE7DC';
+  const sh = <ellipse cx="100" cy="176" rx="46" ry="5" fill="#000" opacity=".08"/>;
+  const shapes = {
+    vase: <g>{sh}<path d="M78 48h44v8c0 10 18 22 18 58 0 36-16 60-40 60s-40-24-40-60c0-36 18-48 18-58z" fill={f} stroke={s} strokeWidth="1.2"/>{[70,84,98,112,126,140,154].map(y=><path key={y} d={`M${66+(y>100?-4:4)} ${y}h${68-(y>100?-8:8)}`} stroke={s} strokeOpacity=".18"/>)}<path d="M92 30c-4 10 2 18 0 18M106 26c2 12-4 14 0 22M100 20v28" stroke="#8C7A5B" strokeWidth="1.2" fill="none"/><circle cx="92" cy="28" r="5" fill="#E9DCC4"/><circle cx="106" cy="23" r="6" fill="#E9DCC4"/><circle cx="100" cy="17" r="4" fill="#E9DCC4"/></g>,
+    candle: <g>{sh}<rect x="70" y="150" width="60" height="22" rx="2" fill={f} stroke={s} strokeWidth="1.2"/><rect x="94" y="60" width="12" height="90" fill="#F7F1E6" stroke={s} strokeWidth="1"/><path d="M100 40c6 8 6 14 0 20-6-6-6-12 0-20z" fill="#E7A94B"/><rect x="84" y="140" width="32" height="10" fill={f} stroke={s}/></g>,
+    lantern: <g>{sh}<path d="M100 22a10 10 0 0 1 10 10h-20a10 10 0 0 1 10-10z" fill="none" stroke={s} strokeWidth="1.4"/><path d="M72 46l28-14 28 14z" fill={f} stroke={s}/><rect x="74" y="46" width="52" height="110" fill="#F6EFE3" fillOpacity=".55" stroke={f} strokeWidth="4"/><path d="M100 46v110M74 101h52" stroke={f} strokeWidth="2"/><rect x="70" y="156" width="60" height="14" fill={f} stroke={s}/><path d="M100 88c5 7 5 12 0 16-5-4-5-9 0-16z" fill="#E7A94B"/></g>,
+    clock: <g>{sh}<circle cx="100" cy="96" r="62" fill={f} stroke={s} strokeWidth="1.4"/><circle cx="100" cy="96" r="52" fill="#FBF7F0" stroke={s} strokeOpacity=".3"/>{[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return <line key={i} x1={100+44*Math.sin(a)} y1={96-44*Math.cos(a)} x2={100+49*Math.sin(a)} y2={96-49*Math.cos(a)} stroke={s} strokeWidth={i%3?1:2}/>})}<path d="M100 96V62M100 96l22 12" stroke={s} strokeWidth="2.2" strokeLinecap="round"/><circle cx="100" cy="96" r="3" fill={s}/></g>,
+    mirror: <g>{sh}<path d="M100 18c34 0 52 30 52 70v84H48V88c0-40 18-70 52-70z" fill={f} stroke={s} strokeWidth="1.4"/><path d="M100 30c26 0 40 24 40 58v74H60V88c0-34 14-58 40-58z" fill="#E9EEF0"/><path d="M78 70l20-20M74 92l34-34" stroke="#fff" strokeWidth="3" opacity=".8"/></g>,
+    ribbon: <g>{sh}<circle cx="100" cy="100" r="58" fill={f} stroke={s} strokeWidth="1.2"/><circle cx="100" cy="100" r="44" fill="none" stroke="#000" strokeOpacity=".12"/><circle cx="100" cy="100" r="16" fill={BG[color]||'#EEE'} stroke={s}/><path d="M140 140c10 14 22 18 30 30M146 128c14 10 24 10 30 20" stroke={f} strokeWidth="9" fill="none"/></g>,
+    bauble: <g><path d="M100 14v34" stroke={s} strokeOpacity=".5"/><rect x="92" y="46" width="16" height="10" fill="#C29A55" stroke={s}/><circle cx="100" cy="112" r="56" fill={f} stroke={s} strokeWidth="1.2"/><path d="M50 104c30 12 70 12 100 0M54 128c28 10 64 10 92 0" stroke="#fff" strokeOpacity=".5" strokeWidth="3" fill="none"/><ellipse cx="80" cy="90" rx="10" ry="16" fill="#fff" opacity=".35" transform="rotate(30 80 90)"/></g>,
+    angel: <g>{sh}<path d="M100 60c-20 0-34 70-40 112h80c-6-42-20-112-40-112z" fill={f} stroke={s} strokeWidth="1.2"/><circle cx="100" cy="50" r="14" fill="#F2E6D3" stroke={s}/><ellipse cx="100" cy="32" rx="14" ry="4" fill="none" stroke="#C29A55" strokeWidth="2"/><path d="M96 80c-30-16-46 4-40 30 14-6 26-14 40-30zM104 80c30-16 46 4 40 30-14-6-26-14-40-30z" fill="#FBF7F0" stroke={s} strokeOpacity=".5"/></g>,
+    deer: <g>{sh}<path d="M70 120h64l6 52h-8l-6-38-10 38h-8l-2-30h-22l-4 30h-8l2-38-8 38h-8z" fill={f} stroke={s}/><path d="M128 120l10-38c4-6 14-6 16 2l-4 12-10 26z" fill={f} stroke={s}/><path d="M144 82c-4-14-14-22-10-34M150 80c4-14 16-18 14-32M140 60l-10-6M156 56l10-8" stroke={s} strokeWidth="2.5" fill="none" strokeLinecap="round"/></g>,
+    wreath: <g><circle cx="100" cy="100" r="58" fill="none" stroke={f} strokeWidth="26"/>{[...Array(18)].map((_,i)=>{const a=i*Math.PI/9;return <ellipse key={i} cx={100+58*Math.sin(a)} cy={100-58*Math.cos(a)} rx="12" ry="5" fill="#3F5A43" opacity=".55" transform={`rotate(${i*20+40} ${100+58*Math.sin(a)} ${100-58*Math.cos(a)})`}/>})}{[0,4,9,13].map(i=>{const a=i*Math.PI/9;return <circle key={i} cx={100+58*Math.sin(a)} cy={100-58*Math.cos(a)} r="6" fill="#8A2A38"/>})}<path d="M86 160l14-12 14 12-14 10z" fill="#8A2A38"/></g>,
+    basket: <g>{sh}<path d="M60 90c0-40 80-40 80 0" fill="none" stroke={s} strokeWidth="4"/><path d="M48 90h104l-12 82H60z" fill={f} stroke={s} strokeWidth="1.2"/>{[104,120,136,152].map(y=><path key={y} d={`M${52+(y-90)/8} ${y}h${96-(y-90)/4}`} stroke={s} strokeOpacity=".3"/>)}{[70,85,100,115,130].map(x=><path key={x} d={`M${x} 92v78`} stroke={s} strokeOpacity=".2"/>)}</g>,
+    flower: <g>{sh}<path d="M80 130h40l-6 42H86z" fill={f} stroke={s}/>{[[100,60],[78,74],[122,72],[90,44],[112,48]].map(([x,y],i)=><g key={i}><path d={`M100 130Q${x} ${y+30} ${x} ${y}`} stroke="#5E7A5E" strokeWidth="1.6" fill="none"/>{[0,72,144,216,288].map(r=><ellipse key={r} cx={x} cy={y-7} rx="5" ry="9" fill={i%2?'#E9D5CF':'#F4ECE0'} transform={`rotate(${r} ${x} ${y})`}/>)}<circle cx={x} cy={y} r="3" fill="#C29A55"/></g>)}</g>,
+    tray: <g>{sh}<ellipse cx="100" cy="140" rx="72" ry="22" fill={f} stroke={s}/><ellipse cx="100" cy="136" rx="62" ry="16" fill="#FBF7F0" opacity=".5"/><rect x="74" y="96" width="14" height="40" fill="#F7F1E6" stroke={s}/><rect x="96" y="80" width="14" height="56" fill="#F7F1E6" stroke={s}/><rect x="118" y="104" width="14" height="32" fill="#F7F1E6" stroke={s}/><path d="M81 90c3 4 3 6 0 8-3-2-3-4 0-8zM103 74c3 4 3 6 0 8-3-2-3-4 0-8zM125 98c3 4 3 6 0 8-3-2-3-4 0-8z" fill="#E7A94B"/></g>,
+  };
+  return <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" style={{width:'100%',height:'100%',background:bg,display:'block',transform:v?`scale(${[1,1.25,0.9][v%3]})`:undefined}}>
+    <g transform={v===2?'translate(10 0)':undefined}>{shapes[type]||shapes.vase}</g></svg>;
+}
+
+/* ---------- dane demo ---------- */
+const CATS = [
+  {id:'dekoracje', name:'Dekoracje', subs:['Wazony i osłonki','Świeczniki i lampiony','Figurki','Zegary','Lustra','Kosze i tace']},
+  {id:'florystyka', name:'Florystyka', subs:['Kwiaty sztuczne','Wstążki i taśmy','Akcesoria florystyczne']},
+  {id:'swiece', name:'Świece i zapachy', subs:['Świece','Świece zapachowe']},
+  {id:'swieta', name:'Boże Narodzenie', subs:['Bombki i zawieszki','Figurki świąteczne','Wieńce i stroiki','Świece świąteczne']},
+];
+const COLLECTIONS = [
+  {id:'zimowy-dwor', name:'Zimowy Dwór', tone:'Trending', desc:'Bordo, mosiądz i aksamit. Święta w duchu starych dworów — ciepłe, eleganckie, z historią.', art:['lantern','bordowy']},
+  {id:'biale-swieta', name:'Białe Święta', tone:'Trending', desc:'Kremy, biel i len. Spokojna, skandynawska wersja grudnia.', art:['angel','bialy']},
+  {id:'lesna-cisza', name:'Leśna Cisza', tone:'Ponadczasowe', desc:'Zieleń butelkowa, drewno i szyszki. Natura zaproszona do domu.', art:['deer','zielony']},
+  {id:'zloty-wieczor', name:'Złoty Wieczór', tone:'Trending', desc:'Złoto i szkło na sylwestrowy stół i karnawałowe przyjęcia.', art:['tray','zloty']},
+  {id:'klasyka', name:'Klasyka Dwóch Krzesełek', tone:'Ponadczasowe', desc:'Rzeczy, które zostają z nami na lata — wazony, lustra, zegary.', art:['mirror','kremowy']},
+  {id:'ogrod-babci', name:'Ogród Babci', tone:'Ponadczasowe', desc:'Pudrowe róże, wiklina i ceramika — zapowiedź wiosny.', art:['flower','rozowy']},
+];
+const P = (id,code,name,cat,sub,type,color,mat,dims,gross,net,pack,stock,col,extra={}) => ({id,code,name,cat,sub,type,color,mat,dims,gross,net,pack,stock,col,...extra});
+const PRODUCTS = [
+  P(1,'5901234123457','Lampion metalowy z okienkami bordowy 42 cm','dekoracje','Świeczniki i lampiony','lantern','bordowy','metal, szkło','wys. 42 cm, szer. 20 cm',189.99,92.00,2,14,'zimowy-dwor',{isNew:true}),
+  P(2,'5901234123464','Wazon ceramiczny prążkowany kremowy 25 cm','dekoracje','Wazony i osłonki','vase','kremowy','ceramika','wys. 25 cm, Ø 14 cm',89.99,42.00,4,26,'klasyka'),
+  P(3,'5901234123471','Bombka szklana matowa bordowa Ø 10 cm','swieta','Bombki i zawieszki','bauble','bordowy','szkło','Ø 10 cm',14.99,6.20,12,240,'zimowy-dwor',{isNew:true}),
+  P(4,'5901234123488','Anioł stojący z poliresinu biały 30 cm','swieta','Figurki świąteczne','angel','bialy','żywica / poliresin','wys. 30 cm',129.00,61.00,2,4,'biale-swieta'),
+  P(5,'5901234123495','Zegar ścienny w stylu dworcowym złoty Ø 60 cm','dekoracje','Zegary','clock','zloty','metal','Ø 60 cm, gł. 5 cm',349.00,168.00,1,6,'klasyka'),
+  P(6,'5901234123501','Lustro w łuku z ramą mosiężną 50 × 80 cm','dekoracje','Lustra','mirror','zloty','metal, szkło','50 × 80 cm',459.00,219.00,1,3,'klasyka'),
+  P(7,'5901234123518','Wstążka aksamitna bordowa 25 mm × 10 m','florystyka','Wstążki i taśmy','ribbon','bordowy','aksamit','szer. 25 mm, dł. 10 m',12.99,5.20,10,180,'zimowy-dwor'),
+  P(8,'5901234123525','Renifer stojący z drewna mango zielony 34 cm','swieta','Figurki świąteczne','deer','zielony','drewno mango','wys. 34 cm, dł. 30 cm',159.00,74.00,2,9,'lesna-cisza',{isNew:true}),
+  P(9,'5901234123532','Wieniec z gałązek cedru z owocami Ø 40 cm','swieta','Wieńce i stroiki','wreath','zielony','sztuczne gałązki, owoce','Ø 40 cm',139.00,64.00,2,11,'lesna-cisza'),
+  P(10,'5901234123549','Świecznik mosiężny na 1 świecę Ø 2,2 cm','dekoracje','Świeczniki i lampiony','candle','zloty','mosiądz','wys. 9 cm',39.99,17.50,6,52,'zloty-wieczor'),
+  P(11,'5901234123556','Kosz wiklinowy z rączką naturalny 30 cm','dekoracje','Kosze i tace','basket','naturalny','wiklina','Ø 30 cm, wys. 22 cm',79.00,36.00,4,0,'ogrod-babci'),
+  P(12,'5901234123563','Bukiet sztucznych róż pudrowy róż 45 cm','florystyka','Kwiaty sztuczne','flower','rozowy','tkanina, tworzywo','dł. 45 cm',69.00,31.00,6,33,'ogrod-babci'),
+  P(13,'5901234123570','Taca lustrzana ze świecami złota Ø 35 cm','dekoracje','Kosze i tace','tray','zloty','metal, szkło','Ø 35 cm',119.00,55.00,2,8,'zloty-wieczor'),
+  P(14,'5901234123587','Bombka szklana z brokatem biała Ø 8 cm','swieta','Bombki i zawieszki','bauble','bialy','szkło','Ø 8 cm',11.99,4.90,12,160,'biale-swieta'),
+  P(15,'5901234123594','Świeca kolumnowa rustykalna kremowa 7 × 15 cm','swiece','Świece','candle','kremowy','wosk','Ø 7 cm, wys. 15 cm',29.99,12.40,6,70,'biale-swieta'),
+  P(16,'5901234123600','Lampion drewniany w stylu skandynawskim biały 35 cm','dekoracje','Świeczniki i lampiony','lantern','bialy','drewno, szkło','wys. 35 cm',149.00,69.00,2,5,'biale-swieta'),
+  P(17,'5901234123617','Wazon szklany butelkowy zielony 30 cm','dekoracje','Wazony i osłonki','vase','zielony','szkło','wys. 30 cm, Ø 12 cm',99.00,46.00,4,18,'lesna-cisza'),
+  P(18,'5901234123624','Wstążka lniana naturalna 40 mm × 10 m','florystyka','Wstążki i taśmy','ribbon','naturalny','len','szer. 40 mm, dł. 10 m',16.99,7.10,10,95,'lesna-cisza'),
+  P(19,'5901234123631','Świeca zapachowa „Zimowy Dwór” w szkle 220 g','swiece','Świece zapachowe','candle','bordowy','wosk sojowy, szkło','220 g, ok. 45 h',59.00,26.00,6,40,'zimowy-dwor',{isNew:true}),
+  P(20,'5901234123648','Zegar stołowy z porcelany biały 22 cm','dekoracje','Zegary','clock','bialy','porcelana','wys. 22 cm',189.00,88.00,2,2,'biale-swieta'),
+  P(21,'5901234123655','Anioł wiszący z lnu naturalny 18 cm','swieta','Figurki świąteczne','angel','naturalny','len','wys. 18 cm',34.99,15.20,6,44,'lesna-cisza'),
+  P(22,'5901234123662','Bombka szklana złota z ornamentem Ø 10 cm','swieta','Bombki i zawieszki','bauble','zloty','szkło','Ø 10 cm',17.99,7.40,12,130,'zloty-wieczor'),
+  P(23,'5901234123679','Wieniec biały z szyszkami i lampkami LED Ø 35 cm','swieta','Wieńce i stroiki','wreath','bialy','sztuczne gałązki, LED','Ø 35 cm',179.00,84.00,2,7,'biale-swieta'),
+  P(24,'5901234123686','Osłonka ceramiczna z reliefem szara 18 cm','dekoracje','Wazony i osłonki','vase','szary','ceramika','wys. 18 cm, Ø 17 cm',69.00,31.00,4,21,'klasyka'),
+];
+const COLORS = ['kremowy','bialy','zloty','bordowy','zielony','naturalny','rozowy','szary'];
+const COLOR_NAMES = {kremowy:'kremowy',bialy:'biały',zloty:'złoty',bordowy:'bordowy',zielony:'zielony',naturalny:'naturalny',rozowy:'pudrowy róż',szary:'szary',czarny:'czarny',srebrny:'srebrny'};
+const zl = n => n.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł';
+const FREE = 500;
+
+/* ---------- routing ---------- */
+function useHash(){
+  const [h,setH]=useState(location.hash.slice(1)||'/');
+  useEffect(()=>{const f=()=>{setH(location.hash.slice(1)||'/');window.scrollTo(0,0)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+  return h;
+}
+const go = p => location.hash = p;
+
+/* ---------- elementy wspólne ---------- */
+function Price({p,mode,big}){
+  if(mode==='b2b') return <div className="price">{zl(p.net)}<small>netto / szt.</small></div>;
+  return <div className="price">{zl(p.gross)}{p.old&&<span className="old">{zl(p.old)}</span>}</div>;
+}
+function Stock({n}){
+  if(n===0) return <div className="stock out">Chwilowo niedostępny</div>;
+  if(n<5) return <div className="stock low">Ostatnie sztuki ({n})</div>;
+  return <div className="stock">Dostępny od ręki</div>;
+}
+function Card({p,mode,add}){
+  return <div className="pc" onClick={()=>go('/produkt/'+p.id)}>
+    <div className="ph"><div className="art"><Art type={p.type} color={p.color}/></div>
+      {p.isNew&&<span className="tag new">Nowość</span>}
+      {!p.isNew&&p.stock>0&&p.stock<5&&<span className="tag">Ostatnie sztuki</span>}
+      <div className="quick"><button disabled={p.stock===0} onClick={e=>{e.stopPropagation();add(p,mode==='b2b'?p.pack:1)}}>{p.stock===0?'Powiadom o dostępności':mode==='b2b'?`Dodaj karton (${p.pack} szt.)`:'Do koszyka'}</button></div>
+    </div>
+    <div className="code">{mode==='b2b'?'EAN '+p.code:COLOR_NAMES[p.color]}</div>
+    <div className="nm">{p.name}</div>
+    <Price p={p} mode={mode}/>
+    {mode==='b2b'&&<span className="pack">karton: {p.pack} szt. · stan: {p.stock}</span>}
+  </div>;
+}
+function Icon({n}){
+  const d={search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.5-4.5',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8c0-4 3-6 7-6s7 2 7 6',bag:'M6 8h12l-1 12H7zM9 8a3 3 0 0 1 6 0',heart:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',truck:'M3 6h11v9H3zM14 9h4l3 3v3h-7M7 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z',store:'M4 9l1-5h14l1 5M4 9h16v11H4zM9 20v-6h6v6',pin:'M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11zm0-9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',gift:'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',x:'M6 6l12 12M18 6 6 18',check:'M5 12l5 5 9-10',box:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8'}[n];
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>;
+}
+
+function Header({mode,count,openCart,route}){
+  const [q,setQ]=useState('');
+  return <>
+    <div className="topbar"><div className="wrap">
+      <span>Darmowa dostawa od <b>500 zł</b> · Wysyłka InPost w 24 h · Odbiór osobisty w Wieluniu</span>
+      <span style={{display:'flex',gap:16,alignItems:'center'}}>
+        {mode==='b2b'?<span className="mode-pill">Konto firmowe · ceny netto</span>:<a onClick={()=>go('/dla-firm')}>Strefa dla firm →</a>}
+        <a onClick={()=>go('/kontakt')}>794 909 095</a>
+      </span>
+    </div></div>
+    <header className="site">
+      <div className="wrap hdr">
+        <div className="searchcol"><form className="search" onSubmit={e=>{e.preventDefault();go('/szukaj/'+encodeURIComponent(q))}}><Icon n="search"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Szukaj: lampion, bombka, EAN…"/></form></div>
+        <a className="logo" onClick={()=>go('/')}><img src="assets/logo-brown.png" alt="Dwa Krzesełka"/></a>
+        <div className="icons">
+          <a className="icon-btn" onClick={()=>go('/dla-firm')}><Icon n="user"/><span style={{fontSize:12}}>{mode==='b2b'?'Kwiaciarnia Róża':'Zaloguj'}</span></a>
+          <a className="icon-btn"><Icon n="heart"/></a>
+          <a className="icon-btn" onClick={openCart}><Icon n="bag"/>{count>0&&<span className="badge">{count}</span>}</a>
+        </div>
+      </div>
+      <nav className="main"><ul>
+        <li><a className={'top xmas'+(route.includes('swieta')?' on':'')} onClick={()=>go('/kategoria/swieta')}>Boże Narodzenie</a>
+          <div className="mega"><div><h4>Boże Narodzenie</h4>{CATS[3].subs.map(s=><a key={s} onClick={()=>go('/kategoria/swieta/'+s)}>{s}</a>)}</div>
+          <div><h4>Kolekcje świąteczne</h4>{COLLECTIONS.slice(0,4).map(c=><a key={c.id} onClick={()=>go('/kolekcja/'+c.id)}>{c.name}</a>)}</div>
+          <div className="promo"><img src="assets/hero-xmas.jpg"/><a className="link" onClick={()=>go('/kolekcja/zimowy-dwor')}>Zimowy Dwór →</a></div></div></li>
+        <li><a className={'top'+(route.startsWith('/kolekcj')?' on':'')} onClick={()=>go('/kolekcje')}>Kolekcje</a>
+          <div className="mega"><div><h4>Trending</h4>{COLLECTIONS.filter(c=>c.tone==='Trending').map(c=><a key={c.id} onClick={()=>go('/kolekcja/'+c.id)}>{c.name}</a>)}</div><div><h4>Ponadczasowe</h4>{COLLECTIONS.filter(c=>c.tone!=='Trending').map(c=><a key={c.id} onClick={()=>go('/kolekcja/'+c.id)}>{c.name}</a>)}</div></div></li>
+        {CATS.slice(0,3).map(c=><li key={c.id}><a className={'top'+(route.includes('/'+c.id)?' on':'')} onClick={()=>go('/kategoria/'+c.id)}>{c.name}</a>
+          <div className="mega"><div><h4>{c.name}</h4>{c.subs.map(s=><a key={s} onClick={()=>go('/kategoria/'+c.id+'/'+s)}>{s}</a>)}<a style={{color:'var(--bordo)',marginTop:6}} onClick={()=>go('/kategoria/'+c.id)}>Zobacz wszystko →</a></div></div></li>)}
+        <li><a className={'top'+(route==='/historia'?' on':'')} onClick={()=>go('/historia')}>Nasza historia</a></li>
+        <li><a className={'top'+(route==='/dla-firm'?' on':'')} onClick={()=>go('/dla-firm')}>Dla firm</a></li>
+      </ul></nav>
+    </header>
+  </>;
+}
+
+function Footer(){
+  return <footer><div className="wrap">
+    <div className="ft">
+      <div><img src="assets/logo-white.png" style={{height:58,marginBottom:18}}/><p style={{maxWidth:280}}>Hurtownia florystyczno‑dekoracyjna z Wielunia. Dekoracje wnętrz, florystyka i święta — dla domu i dla firm.</p></div>
+      <div><h5>Sklep</h5><a onClick={()=>go('/kategoria/dekoracje')}>Dekoracje</a><a onClick={()=>go('/kategoria/florystyka')}>Florystyka</a><a onClick={()=>go('/kategoria/swiece')}>Świece i zapachy</a><a onClick={()=>go('/kategoria/swieta')}>Boże Narodzenie</a><a onClick={()=>go('/kolekcje')}>Kolekcje</a></div>
+      <div><h5>Informacje</h5><a onClick={()=>go('/dla-firm')}>Dla firm (B2B)</a><a onClick={()=>go('/historia')}>Nasza historia</a><a>Dostawa i płatności</a><a>Zwroty i reklamacje</a><a>Regulamin</a></div>
+      <div><h5>Odwiedź nas</h5><p>ul. Warszawska 44, 98‑300 Wieluń<br/>pon–pt 8:00–18:00 · sob 8:00–16:00<br/>tel. 794 909 095<br/>office@dwakrzeselka.com</p>
+        <div className="news"><input placeholder="Twój e‑mail — nowości i kolekcje"/><button style={{color:'#fff'}}>→</button></div></div>
+    </div>
+    <div className="legal"><span>© 2026 Hurtownia Dwa Krzesełka · NIP 8321744553</span><span>Facebook · Instagram</span></div>
+  </div></footer>;
+}
+
+/* ---------- strony ---------- */
+function Home({mode,add}){
+  const [tab,setTab]=useState('nowosci');
+  const list = tab==='nowosci'?PRODUCTS.filter(p=>p.isNew).concat(PRODUCTS.slice(0,4)).slice(0,4):tab==='swieta'?PRODUCTS.filter(p=>p.cat==='swieta').slice(0,4):PRODUCTS.filter(p=>p.col==='klasyka').slice(0,4);
+  return <>
+    <section className="hero"><img src="assets/hero-xmas.jpg" alt=""/>
+      <div className="wrap in"><span className="eyebrow">Kolekcja Boże Narodzenie 2026</span>
+        <h1>Święta w duchu <i>starych dworów</i></h1>
+        <p>Bordo, mosiądz i ciepłe światło świec. Poznaj nową kolekcję Zimowy Dwór — wybraną i zaaranżowaną w naszej hurtowni w Wieluniu.</p>
+        <div style={{display:'flex',gap:12,flexWrap:'wrap'}}><button className="btn btn-bordo" onClick={()=>go('/kolekcja/zimowy-dwor')}>Odkryj kolekcję</button><button className="btn btn-white" onClick={()=>go('/kategoria/swieta')}>Wszystko na święta</button></div>
+      </div></section>
+    <div className="wrap usp"><div><b>Ponad 600 produktów</b>na stanie w Wieluniu</div><div><b>Wysyłka w 24 h</b>InPost · paczkomat i kurier</div><div><b>Darmowa dostawa</b>od 500 zł</div><div><b>Dla kwiaciarni i sklepów</b>ceny hurtowe po rejestracji</div></div>
+
+    <section className="s wrap">
+      <div className="s-head"><div><span className="eyebrow">Kategorie</span><h2>Czego szukasz?</h2></div><a className="link" onClick={()=>go('/kategoria/dekoracje')}>Cały asortyment</a></div>
+      <div className="cats">{[['dekoracje','lantern','kremowy'],['florystyka','flower','rozowy'],['swiece','candle','zloty'],['swieta','bauble','bordowy']].map(([id,t,c])=>{const cat=CATS.find(x=>x.id===id);return <a className="cat" key={id} onClick={()=>go('/kategoria/'+id)}><div className="art"><Art type={t} color={c}/></div><div className="lbl"><span>{cat.name}</span><small>{PRODUCTS.filter(p=>p.cat===id).length*25}+ produktów</small></div></a>})}</div>
+    </section>
+
+    <section className="s" style={{background:'var(--cream)'}}><div className="wrap">
+      <div className="s-head"><div><span className="eyebrow">Jesień – Zima 2026</span><h2>Kolekcje sezonu</h2></div><a className="link" onClick={()=>go('/kolekcje')}>Wszystkie kolekcje</a></div>
+      <div className="cols">{COLLECTIONS.slice(0,3).map(c=><a className="col-card" key={c.id} onClick={()=>go('/kolekcja/'+c.id)}><div className="ph"><div className="art"><Art type={c.art[0]} color={c.art[1]}/></div><span className="tag" style={{position:'absolute',top:14,left:14,background:'var(--paper)',fontSize:10,letterSpacing:'.16em',textTransform:'uppercase',padding:'4px 8px'}}>{c.tone}</span></div><h3>{c.name}</h3><p>{c.desc}</p><span className="link">Zobacz kolekcję</span></a>)}</div>
+    </div></section>
+
+    <section className="s wrap">
+      <div className="s-head"><div><span className="eyebrow">Polecamy</span><h2>Wybrane dla Ciebie</h2></div>
+        <div className="trend-tabs">{[['nowosci','Nowości'],['swieta','Na święta'],['klasyka','Klasyka']].map(([k,l])=><button key={k} className={tab===k?'on':''} onClick={()=>setTab(k)}>{l}</button>)}</div></div>
+      <div className="grid">{list.map(p=><Card key={p.id} p={p} mode={mode} add={add}/>)}</div>
+    </section>
+
+    <section className="showroom">
+      <div className="ph"><img src="assets/xmas-logo.jpg" alt=""/></div>
+      <div className="tx"><span className="eyebrow">Showroom w Wieluniu</span><h2>Zobacz wszystko na żywo</h2>
+        <p style={{color:'var(--muted)'}}>Nasza hurtownia to nie magazyn, tylko miejsce pełne inspiracji. Przyjdź, dotknij, zestaw — a jeśli wolisz, zamów online i odbierz osobiście.</p>
+        <div className="hours"><span>Adres</span><span>ul. Warszawska 44, 98‑300 Wieluń</span><span>pon–pt</span><span>8:00 – 18:00</span><span>sobota</span><span>8:00 – 16:00</span><span>niedziela</span><span>nieczynne</span></div>
+        <div><button className="btn btn-dark">Wyznacz trasę</button></div></div>
+    </section>
+
+    <section className="b2b-band"><div className="wrap">
+      <div><span className="eyebrow">Dla kwiaciarni, sklepów i dekoratorów</span><h2>Kupuj w cenach hurtowych</h2>
+        <p style={{opacity:.85,maxWidth:460,marginBottom:28}}>Załóż konto firmowe z NIP — po akceptacji zobaczysz ceny netto, stany magazynowe i zamówisz w opakowaniach zbiorczych.</p>
+        <button className="btn btn-white" onClick={()=>go('/dla-firm')}>Załóż konto firmowe</button></div>
+      <ul className="b2b-list"><li><b>01</b>Rejestracja z NIP — weryfikujemy i aktywujemy konto w 1 dzień roboczy</li><li><b>02</b>Ceny netto i aktualne stany przy każdym produkcie</li><li><b>03</b>Zamówienia w kartonach, faktura VAT automatycznie</li><li><b>04</b>Odbiór osobisty w Wieluniu lub wysyłka kurierem</li></ul>
+    </div></section>
+
+    <section className="s wrap story">
+      <div><span className="eyebrow">Nasza historia</span><p className="quote" style={{margin:'16px 0 22px'}}>„Dwa krzesełka to miejsce, w którym chce się usiąść, rozejrzeć i zostać na dłużej.”</p>
+        <p style={{color:'var(--muted)',marginBottom:24}}>Kamila Świątek — florystka z wieloletnim doświadczeniem — otworzyła hurtownię w listopadzie 2024 roku z jednej myśli: dekoracje mają opowiadać historię domu.</p>
+        <button className="btn btn-line" onClick={()=>go('/historia')}>Poznaj historię</button></div>
+      <div style={{aspectRatio:'4/3',overflow:'hidden'}}><Art type="flower" color="kremowy"/></div>
+    </section>
+
+    <section className="s wrap" style={{paddingTop:0}}>
+      <div className="s-head"><div><span className="eyebrow">@hurtownia_dwakrzeselka</span><h2>Zainspiruj się na Instagramie</h2></div></div>
+      <div className="insta">{[['wreath','zielony'],['lantern','bordowy'],['angel','bialy'],['tray','zloty'],['vase','kremowy'],['bauble','bordowy']].map(([t,c],i)=><div key={i}><Art type={t} color={c} v={i%3}/></div>)}</div>
+    </section>
+  </>;
+}
+
+function Listing({mode,add,catId,sub,collectionId,search}){
+  const cat = CATS.find(c=>c.id===catId); const col = COLLECTIONS.find(c=>c.id===collectionId);
+  const [colors,setColors]=useState([]); const [subs,setSubs]=useState(sub?[sub]:[]); const [avail,setAvail]=useState(false); const [sort,setSort]=useState('pop'); const [max,setMax]=useState(500);
+  useEffect(()=>{setSubs(sub?[sub]:[]);setColors([])},[catId,sub,collectionId]);
+  let base = PRODUCTS.filter(p=> cat?p.cat===cat.id : col?p.col===col.id : search?(p.name+p.code).toLowerCase().includes(search.toLowerCase()) : true);
+  let items = base.filter(p=>(!subs.length||subs.includes(p.sub))&&(!colors.length||colors.includes(p.color))&&(!avail||p.stock>0)&&(p.gross<=max));
+  items=[...items].sort((a,b)=>sort==='asc'?a.gross-b.gross:sort==='desc'?b.gross-a.gross:sort==='new'?(b.isNew?1:0)-(a.isNew?1:0):0);
+  const title = cat?cat.name:col?col.name:search?`Wyniki: „${search}”`:'Wszystkie produkty';
+  const toggle=(arr,set,v)=>set(arr.includes(v)?arr.filter(x=>x!==v):[...arr,v]);
+  const subsAvail=[...new Set(base.map(p=>p.sub))];
+  return <>
+    {col&&<section className="pagehero" style={{height:340}}><div style={{position:'absolute',inset:0}}><Art type={col.art[0]} color={col.art[1]} v={1}/></div><div className="in"><span className="eyebrow">Kolekcja · {col.tone}</span><h1>{col.name}</h1><p style={{maxWidth:520,marginTop:10,opacity:.9}}>{col.desc}</p></div></section>}
+    <div className="wrap">
+      <div className="crumbs"><a onClick={()=>go('/')}>Strona główna</a> / {col?<a onClick={()=>go('/kolekcje')}>Kolekcje</a>:'Sklep'} / {title}</div>
+      {!col&&<div className="cat-head"><div><h1>{title}</h1><p>{cat?.id==='swieta'?'Bombki, figurki, wieńce i świece — wszystko, czego potrzeba, by dom i kwiaciarnia wyglądały odświętnie.':'Starannie wybrane dekoracje z naszej hurtowni w Wieluniu. Wszystko dostępne od ręki.'}</p></div>
+        {cat&&<div className="subcats">{cat.subs.map(s=><button key={s} className={'chip'+(subs.includes(s)?' on':'')} onClick={()=>toggle(subs,setSubs,s)}>{s}</button>)}</div>}</div>}
+      <div className="listing">
+        <aside className="filters">
+          {subsAvail.length>1&&<div className="fgroup"><h4>Rodzaj</h4>{subsAvail.map(s=><label key={s} className={'fopt'+(subs.includes(s)?' on':'')}><input type="checkbox" checked={subs.includes(s)} onChange={()=>toggle(subs,setSubs,s)}/>{s}<span style={{marginLeft:'auto',fontSize:12}}>{base.filter(p=>p.sub===s).length}</span></label>)}</div>}
+          <div className="fgroup"><h4>Kolor</h4><div className="sw">{COLORS.map(c=><button key={c} title={COLOR_NAMES[c]} className={colors.includes(c)?'on':''} style={{background:FG[c]}} onClick={()=>toggle(colors,setColors,c)}/>)}</div></div>
+          <div className="fgroup"><h4>Cena do: {max} zł</h4><input type="range" min="20" max="500" step="10" value={max} onChange={e=>setMax(+e.target.value)} style={{width:'100%',accentColor:'#4A3428'}}/></div>
+          <div className="fgroup"><h4>Dostępność</h4><label className={'fopt'+(avail?' on':'')}><input type="checkbox" checked={avail} onChange={()=>setAvail(!avail)}/>Tylko dostępne od ręki</label></div>
+          <div className="fgroup" style={{border:0}}><h4>Kolekcja</h4>{COLLECTIONS.map(c=><a key={c.id} className="fopt" onClick={()=>go('/kolekcja/'+c.id)}>{c.name}</a>)}</div>
+        </aside>
+        <div>
+          <div className="toolbar"><span>{items.length} produktów</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="pop">Sortuj: polecane</option><option value="new">Najnowsze</option><option value="asc">Cena rosnąco</option><option value="desc">Cena malejąco</option></select></div>
+          {items.length?<div className="grid">{items.map(p=><Card key={p.id} p={p} mode={mode} add={add}/>)}</div>:<p style={{padding:'60px 0',color:'var(--muted)'}}>Brak produktów dla wybranych filtrów.</p>}
+        </div>
+      </div>
+    </div>
+  </>;
+}
+
+function Collections(){
+  return <>
+    <section className="pagehero"><img src="assets/hero-xmas.jpg"/><div className="in"><span className="eyebrow">Jesień – Zima 2026</span><h1>Kolekcje</h1></div></section>
+    <section className="s wrap">{['Trending','Ponadczasowe'].map(t=><div key={t} style={{marginBottom:60}}>
+      <div className="s-head"><h2>{t==='Trending'?'W tym sezonie':'Ponadczasowe'}</h2></div>
+      <div className="cols">{COLLECTIONS.filter(c=>c.tone===t).map(c=><a className="col-card" key={c.id} onClick={()=>go('/kolekcja/'+c.id)}><div className="ph"><div className="art"><Art type={c.art[0]} color={c.art[1]}/></div></div><h3>{c.name}</h3><p>{c.desc}</p><span className="link">Zobacz kolekcję</span></a>)}</div></div>)}</section>
+  </>;
+}
+
+function Product({id,mode,add}){
+  const p = PRODUCTS.find(x=>x.id===+id)||PRODUCTS[0];
+  const step = mode==='b2b'?p.pack:1;
+  const [img,setImg]=useState(0); const [q,setQ]=useState(step);
+  useEffect(()=>{setQ(step);setImg(0)},[id,mode]);
+  const col = COLLECTIONS.find(c=>c.id===p.col);
+  const rel = PRODUCTS.filter(x=>x.col===p.col&&x.id!==p.id).slice(0,4);
+  return <div className="wrap">
+    <div className="crumbs"><a onClick={()=>go('/')}>Strona główna</a> / <a onClick={()=>go('/kategoria/'+p.cat)}>{CATS.find(c=>c.id===p.cat).name}</a> / <a onClick={()=>go('/kategoria/'+p.cat+'/'+p.sub)}>{p.sub}</a> / {p.name}</div>
+    <div className="pp">
+      <div className="gal"><div className="thumbs">{[0,1,2].map(i=><button key={i} className={img===i?'on':''} onClick={()=>setImg(i)}><Art type={p.type} color={p.color} v={i}/></button>)}</div>
+        <div className="mainimg"><Art type={p.type} color={p.color} v={img}/>{p.isNew&&<span className="tag new" style={{position:'absolute',top:16,left:16,background:'var(--bordo)',color:'#fff',fontSize:10,letterSpacing:'.16em',padding:'4px 8px',textTransform:'uppercase'}}>Nowość</span>}</div></div>
+      <div className="pinfo">
+        <a className="eyebrow" onClick={()=>go('/kolekcja/'+p.col)}>Kolekcja {col.name}</a>
+        <h1>{p.name}</h1>
+        <div className="meta"><span>EAN: {p.code}</span><span>Kolor: {COLOR_NAMES[p.color]}</span></div>
+        <Price p={p} mode={mode}/>
+        {mode==='b2b'?<div style={{fontSize:13,color:'var(--muted)'}}>{zl(p.net*1.23)} brutto · cena detaliczna {zl(p.gross)}</div>:<div style={{fontSize:13,color:'var(--muted)'}}>Cena zawiera VAT · najniższa cena z 30 dni: {zl(p.gross)}</div>}
+        <div style={{margin:'14px 0'}}><Stock n={p.stock}/></div>
+        {mode==='b2b'&&<div className="b2b-note">Sprzedaż w opakowaniach zbiorczych: <b>{p.pack} szt.</b> · na magazynie: <b>{p.stock} szt.</b> · lokalizacja dostępna dla obsługi</div>}
+        <div className="buy">
+          <div className="qty"><button onClick={()=>setQ(Math.max(step,q-step))}>−</button><input value={q} readOnly/><button onClick={()=>setQ(q+step)}>+</button></div>
+          <button className="btn btn-dark" disabled={p.stock===0} onClick={()=>add(p,q)}>{p.stock===0?'Powiadom o dostępności':'Dodaj do koszyka'}</button>
+        </div>
+        <div className="ship-mini"><div><Icon n="truck"/>Wysyłka InPost w 24 h · darmowa od 500 zł</div><div><Icon n="store"/>Odbiór osobisty: ul. Warszawska 44, Wieluń — zwykle tego samego dnia</div><div><Icon n="gift"/>Szkło i ceramikę pakujemy w podwójny karton</div></div>
+        <div className="facts"><span>Materiał</span><span>{p.mat}</span><span>Wymiary</span><span>{p.dims}</span><span>Kolor</span><span>{COLOR_NAMES[p.color]}</span><span>Kategoria</span><span>{p.sub}</span>{mode==='b2b'&&<><span>W kartonie</span><span>{p.pack} szt.</span></>}</div>
+        <div className="acc">
+          <details open><summary>Opis</summary><p>{p.name.split(' ').slice(0,2).join(' ')} z kolekcji {col.name}. {col.desc} Pięknie wygląda w zestawieniu z pozostałymi dekoracjami z tej linii — zobacz propozycje poniżej.</p></details>
+          <details><summary>Dostawa i zwroty</summary><p>InPost Paczkomat 16,99 zł, kurier InPost 19,99 zł, odbiór osobisty 0 zł. Darmowa dostawa od 500 zł. 14 dni na zwrot bez podania przyczyny.</p></details>
+          <details><summary>Pielęgnacja</summary><p>Czyścić suchą, miękką ściereczką. Nie stosować środków ściernych.</p></details>
+        </div>
+      </div>
+    </div>
+    {rel.length>0&&<section style={{padding:'20px 0 90px'}}><div className="s-head"><div><span className="eyebrow">Z tej samej kolekcji</span><h2>Skompletuj aranżację</h2></div><a className="link" onClick={()=>go('/kolekcja/'+p.col)}>Cała kolekcja</a></div>
+      <div className="grid">{rel.map(r=><Card key={r.id} p={r} mode={mode} add={add}/>)}</div></section>}
+  </div>;
+}
+
+function CartLines({cart,setQty,mode}){
+  return cart.map(l=>{const p=PRODUCTS.find(x=>x.id===l.id); const step=mode==='b2b'?p.pack:1; return <div className="line" key={l.id}>
+    <div className="th"><Art type={p.type} color={p.color}/></div>
+    <div><div className="nm">{p.name}</div><div className="sub">{mode==='b2b'?`${zl(p.net)} netto · karton ${p.pack} szt.`:zl(p.gross)}</div>
+      <div className="mini-qty"><button onClick={()=>setQty(l.id,l.q-step)}>−</button><span>{l.q}</span><button onClick={()=>setQty(l.id,l.q+step)}>+</button></div></div>
+    <div style={{textAlign:'right',fontSize:14}}>{zl((mode==='b2b'?p.net:p.gross)*l.q)}</div></div>});
+}
+function totals(cart,mode){
+  const sum=cart.reduce((s,l)=>{const p=PRODUCTS.find(x=>x.id===l.id);return s+(mode==='b2b'?p.net*1.23:p.gross)*l.q},0);
+  const net=cart.reduce((s,l)=>{const p=PRODUCTS.find(x=>x.id===l.id);return s+(mode==='b2b'?p.net:p.gross/1.23)*l.q},0);
+  return {sum,net};
+}
+function FreeBar({sum}){
+  const left=Math.max(0,FREE-sum);
+  return <div className="freebar">{left>0?<>Brakuje <b>{zl(left)}</b> do darmowej dostawy</>:<>✓ Masz <b>darmową dostawę</b></>}<div className="bar"><i style={{width:Math.min(100,sum/FREE*100)+'%'}}/></div></div>;
+}
+function Drawer({open,close,cart,setQty,mode}){
+  const {sum,net}=totals(cart,mode);
+  return <><div className={'overlay'+(open?' on':'')} onClick={close}/>
+  <aside className={'drawer'+(open?' on':'')}>
+    <div className="dh"><h3>Koszyk</h3><button onClick={close}><Icon n="x"/></button></div>
+    <div className="db">{cart.length?<CartLines cart={cart} setQty={setQty} mode={mode}/>:<p style={{padding:'40px 0',color:'var(--muted)'}}>Twój koszyk jest pusty.</p>}</div>
+    {cart.length>0&&<div className="df"><FreeBar sum={sum}/>
+      {mode==='b2b'&&<div className="sumrow"><span>Razem netto</span><span>{zl(net)}</span></div>}
+      <div className="sumrow total"><span>Razem{mode==='b2b'?' brutto':''}</span><span>{zl(sum)}</span></div>
+      <button className="btn btn-dark" onClick={()=>{close();go('/kasa')}}>Przejdź do kasy</button>
+      <button className="link" style={{justifySelf:'center'}} onClick={close}>Kontynuuj zakupy</button></div>}
+  </aside></>;
+}
+
+function Checkout({cart,setQty,mode,placeOrder}){
+  const [ship,setShip]=useState('paczkomat'); const [pay,setPay]=useState('p24'); const [inv,setInv]=useState(mode==='b2b');
+  const {sum,net}=totals(cart,mode);
+  const shipCost = ship==='odbior'||sum>=FREE?0:ship==='paczkomat'?16.99:19.99;
+  if(!cart.length) return <div className="wrap" style={{padding:'90px 24px',textAlign:'center'}}><h1 style={{fontSize:44}}>Koszyk jest pusty</h1><button className="btn btn-dark" style={{marginTop:24}} onClick={()=>go('/')}>Wróć do sklepu</button></div>;
+  return <div className="wrap">
+    <div className="crumbs"><a onClick={()=>go('/')}>Strona główna</a> / Zamówienie</div>
+    <div className="steps"><b>1. Dane i dostawa</b> → <span>2. Płatność</span> → <span>3. Potwierdzenie</span></div>
+    <div className="checkout"><div>
+      <div className="box"><h3>Dane zamawiającego</h3>
+        <div className="toggle"><button className={!inv?'on':''} onClick={()=>setInv(false)}>Osoba prywatna</button><button className={inv?'on':''} onClick={()=>setInv(true)}>Firma (faktura VAT)</button></div>
+        <div className="form">{inv&&<><input className="full" defaultValue={mode==='b2b'?'Kwiaciarnia Róża s.c.':''} placeholder="Nazwa firmy"/><input defaultValue={mode==='b2b'?'8321234567':''} placeholder="NIP"/><button className="btn btn-line" style={{padding:'10px'}}>Pobierz z GUS</button></>}
+          <input placeholder="Imię"/><input placeholder="Nazwisko"/><input className="full" placeholder="Ulica i numer"/><input placeholder="Kod pocztowy"/><input placeholder="Miejscowość"/><input placeholder="E‑mail"/><input placeholder="Telefon"/></div></div>
+      <div className="box"><h3>Dostawa</h3>
+        {[['paczkomat','InPost Paczkomat 24/7','16,99 zł'],['kurier','Kurier InPost','19,99 zł'],['odbior','Odbiór osobisty — ul. Warszawska 44, Wieluń','0 zł']].map(([k,l,c])=><label key={k} className={'opt'+(ship===k?' on':'')}><input type="radio" checked={ship===k} onChange={()=>setShip(k)}/>{l}<span className="pr">{sum>=FREE&&k!=='odbior'?'0 zł':c}</span></label>)}
+        {ship==='paczkomat'&&<button className="btn btn-line" style={{marginTop:6}}><Icon n="pin"/>Wybierz paczkomat na mapie</button>}</div>
+      <div className="box"><h3>Płatność</h3>
+        {[['p24','Przelewy24 / BLIK / karta'],['przelew','Przelew tradycyjny'],...(mode==='b2b'?[['termin','Przelew z terminem 14 dni (po akceptacji)']]:[]),['odbior','Płatność przy odbiorze osobistym']].map(([k,l])=><label key={k} className={'opt'+(pay===k?' on':'')}><input type="radio" checked={pay===k} onChange={()=>setPay(k)}/>{l}</label>)}</div>
+    </div>
+    <div><div className="box" style={{position:'sticky',top:150}}><h3>Twoje zamówienie</h3>
+      <CartLines cart={cart} setQty={setQty} mode={mode}/>
+      <div style={{display:'grid',gap:8,marginTop:16}}><FreeBar sum={sum}/>
+        {mode==='b2b'&&<div className="sumrow"><span>Wartość netto</span><span>{zl(net)}</span></div>}
+        <div className="sumrow"><span>Produkty</span><span>{zl(sum)}</span></div><div className="sumrow"><span>Dostawa</span><span>{zl(shipCost)}</span></div>
+        <div className="sumrow total"><span>Do zapłaty</span><span>{zl(sum+shipCost)}</span></div>
+        <button className="btn btn-bordo" onClick={()=>placeOrder(sum+shipCost,ship)}>Zamawiam i płacę</button>
+        <p style={{fontSize:12,color:'var(--muted)'}}>Faktura VAT zostanie wystawiona w Subiekcie i wysłana mailem.</p></div></div></div>
+    </div></div>;
+}
+
+function Done({no}){
+  return <div className="wrap" style={{padding:'100px 24px',textAlign:'center',maxWidth:640}}>
+    <div style={{width:64,height:64,borderRadius:'50%',background:'var(--sage)',color:'#fff',display:'grid',placeItems:'center',margin:'0 auto 20px'}}><Icon n="check"/></div>
+    <span className="eyebrow">Zamówienie nr {no}</span><h1 style={{fontSize:50,margin:'10px 0 16px'}}>Dziękujemy!</h1>
+    <p style={{color:'var(--muted)'}}>Potwierdzenie wysłaliśmy na e‑mail. Damy znać, gdy paczka zostanie nadana — zwykle w ciągu 24 godzin.</p>
+    <p style={{marginTop:22,fontSize:13}}>Podgląd dla obsługi: zamówienie pojawiło się w <a className="link" onClick={()=>go('/panel')}>panelu zamówień</a> w kolumnie „Nowe”.</p>
+  </div>;
+}
+
+function B2B({mode,setMode}){
+  const [sent,setSent]=useState(false);
+  return <>
+    <section className="pagehero"><img src="assets/xmas-logo.jpg"/><div className="in"><span className="eyebrow">Strefa dla firm</span><h1>Hurt dla kwiaciarni i sklepów</h1></div></section>
+    <section className="s wrap">
+      <div className="three">{[['01','Ceny netto','Po akceptacji konta widzisz ceny hurtowe netto i aktualne stany przy każdym produkcie.'],['02','Opakowania zbiorcze','Zamawiasz w kartonach — tak, jak pakuje producent. Bez liczenia sztuk.'],['03','Faktura i wysyłka','Faktura VAT automatycznie, wysyłka kurierem albo odbiór na Warszawskiej 44.']].map(([n,h,t])=><div className="feat" key={n}><b>{n}</b><h3>{h}</h3><p>{t}</p></div>)}</div>
+    </section>
+    <section className="s" style={{background:'var(--cream)'}}><div className="wrap" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:40}}>
+      <div className="box"><h3>Zaloguj się</h3><div className="form"><input className="full" defaultValue="zamowienia@kwiaciarniaroza.pl"/><input className="full" type="password" defaultValue="haslo-demo"/></div>
+        <button className="btn btn-dark" style={{marginTop:14,width:'100%'}} onClick={()=>{setMode('b2b');go('/kategoria/swieta')}}>{mode==='b2b'?'Zalogowano — przejdź do sklepu':'Zaloguj (demo)'}</button>
+        <p style={{fontSize:12,color:'var(--muted)',marginTop:10}}>W makiecie logowanie przełącza widok na ceny hurtowe.</p></div>
+      <div className="box"><h3>Załóż konto firmowe</h3>
+        {sent?<p>Dziękujemy! Wniosek trafił do obsługi. Aktywujemy konto po weryfikacji NIP — zwykle w 1 dzień roboczy.</p>:<>
+        <div className="form"><input placeholder="NIP" className="full"/><input className="full" placeholder="Nazwa firmy (uzupełni się z GUS)"/><input placeholder="Imię i nazwisko"/><input placeholder="Telefon"/><input className="full" placeholder="E‑mail"/>
+          <select className="full"><option>Rodzaj działalności: kwiaciarnia</option><option>sklep z dekoracjami</option><option>dekorator / wedding planner</option><option>hotel / restauracja</option></select></div>
+        <button className="btn btn-bordo" style={{marginTop:14,width:'100%'}} onClick={()=>setSent(true)}>Wyślij wniosek</button></>}</div>
+    </div></section>
+  </>;
+}
+
+function Story(){
+  return <>
+    <section className="pagehero"><img src="assets/hero-xmas.jpg"/><div className="in"><span className="eyebrow">Nasza historia</span><h1>Dwa krzesełka i jedna pasja</h1></div></section>
+    <section className="s wrap story">
+      <div><p className="quote">„Dekoracje to nie przedmioty. To sposób, w jaki dom opowiada o swoich domownikach.”</p><p style={{marginTop:14,color:'var(--muted)'}}>— Kamila Świątek, założycielka</p></div>
+      <div className="timeline">
+        <div><span>LATA DOŚWIADCZENIA</span><h3>Florystka z powołania</h3><p>Kwiaciarnia, setki kompozycji, śluby i święta — tak zaczęła się droga Kamili. (Treść do uzupełnienia z Natalią.)</p></div>
+        <div><span>21 LISTOPADA 2024</span><h3>Otwarcie hurtowni</h3><p>Hurtownia florystyczno‑dekoracyjna przy Warszawskiej 44 rusza z warsztatami Macieja Krzusa i wizytą Krzysztofa Miruci.</p></div>
+        <div><span>2026</span><h3>Sklep internetowy</h3><p>Ten sam wybór i klimat — teraz także online, dla domów i firm z całej Polski.</p></div>
+      </div>
+    </section>
+  </>;
+}
+
+/* ---------- panel obsługi ---------- */
+const STAGES=['Nowe','Do kompletacji','Spakowane','Wydane','Zakończone'];
+const ACT={0:'Drukuj listę kompletacji',1:'Spakowane · etykieta InPost',2:'Wydane kurierowi',3:'Zakończ (faktura z Subiekta)'};
+const INIT_ORDERS=[
+  {no:'DK-1048',who:'Anna Kowalska',b2b:false,sum:286.97,items:3,ship:'Paczkomat',stage:0,t:'8 min temu'},
+  {no:'DK-1047',who:'Kwiaciarnia Róża s.c.',b2b:true,sum:1934.40,items:42,ship:'Kurier',stage:0,t:'34 min temu'},
+  {no:'DK-1046',who:'Marta Nowak',b2b:false,sum:149.00,items:1,ship:'Odbiór osobisty',stage:1,t:'1 h temu'},
+  {no:'DK-1045',who:'Pracownia Kwiatów Lilia',b2b:true,sum:812.00,items:24,ship:'Kurier',stage:1,t:'2 h temu',miss:'Brak 2 szt. EAN …3495 — kontakt z klientem'},
+  {no:'DK-1044',who:'Joanna Wiśniewska',b2b:false,sum:529.00,items:4,ship:'Paczkomat',stage:2,t:'3 h temu'},
+  {no:'DK-1043',who:'Hotel Pod Lipami',b2b:true,sum:2410.00,items:60,ship:'Kurier',stage:3,t:'wczoraj'},
+  {no:'DK-1041',who:'Karolina Zając',b2b:false,sum:96.98,items:2,ship:'Paczkomat',stage:4,t:'wczoraj'},
+];
+function Panel({extra}){
+  const [orders,setOrders]=useState(()=>[...extra,...INIT_ORDERS]);
+  const [view,setView]=useState('zamowienia'); const [pick,setPick]=useState(null); const [toast,setToast]=useState('');
+  const [recv,setRecv]=useState([]); const [ean,setEan]=useState(''); const [qty,setQty]=useState(12);
+  const adv=o=>{ if(o.stage===0){setPick(o);} setOrders(os=>os.map(x=>x.no===o.no?{...x,stage:Math.min(4,x.stage+1)}:x)); };
+  const flash=m=>{setToast(m);setTimeout(()=>setToast(''),2200)};
+  const low=PRODUCTS.filter(p=>p.stock<6);
+  return <div className="admin">
+    <aside className="side"><img src="assets/logo-white.png"/>
+      {[['zamowienia','Zamówienia',orders.filter(o=>o.stage===0).length],['przyjecie','Przyjmij towar'],['stany','Stany i lokalizacje',low.length],['firmy','Konta firmowe',2],['produkty','Produkty']].map(([k,l,c])=><a key={k} className={view===k?'on':''} onClick={()=>{setView(k);setPick(null)}}>{l}{c?<span className="cnt">{c}</span>:null}</a>)}
+      <a style={{marginTop:30,opacity:.7}} onClick={()=>go('/')}>← Wróć do sklepu</a>
+    </aside>
+    <main className="main">
+      {pick?<div><button className="link" onClick={()=>setPick(null)}>← Wróć do zamówień</button>
+        <div className="pick" style={{marginTop:16}}><div style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}><img src="assets/logo-brown.png" style={{height:40}}/><div style={{textAlign:'right'}}><b>Lista kompletacji</b><br/><small>{pick.no} · {pick.who}</small></div></div>
+          <table className="t" style={{marginTop:24}}><thead><tr><th>Lok.</th><th></th><th>Produkt</th><th>EAN</th><th>Ilość</th><th>✓</th></tr></thead><tbody>
+          {PRODUCTS.slice(0,Math.min(5,pick.items)).map((p,i)=><tr key={p.id}><td><b>R{i+1}-P{(i%3)+1}</b></td><td style={{width:44}}><div style={{width:40,height:40}}><Art type={p.type} color={p.color}/></div></td><td>{p.name}</td><td>{p.code}</td><td>{pick.b2b?p.pack:1}</td><td>☐</td></tr>)}</tbody></table>
+          <p style={{fontSize:12,color:'var(--muted)',marginTop:14}}>Posortowane wg lokalizacji na regałach. Dostawa: {pick.ship}.</p>
+          <button className="btn btn-dark" style={{marginTop:16}} onClick={()=>window.print()}>Drukuj</button></div></div>
+      :view==='zamowienia'?<>
+        <h1>Zamówienia</h1>
+        <div className="kpis"><div className="kpi"><small>Dziś zamówień</small><b>{orders.filter(o=>o.stage<4).length}</b></div><div className="kpi"><small>Do wysłania</small><b>{orders.filter(o=>o.stage>0&&o.stage<3).length}</b></div><div className="kpi"><small>Sprzedaż dziś</small><b>{zl(orders.reduce((s,o)=>s+o.sum,0)).replace(',00','')}</b></div><div className="kpi"><small>Konta B2B do akceptacji</small><b>2</b></div></div>
+        <div className="kanban">{STAGES.map((s,i)=><div className="kcol" key={s}><h4>{s}<span>{orders.filter(o=>o.stage===i).length}</span></h4>
+          {orders.filter(o=>o.stage===i).map(o=><div className="kcard" key={o.no}><div className="top"><span>{o.no}</span><span>{o.t}</span></div>
+            <div className="who">{o.who}{o.b2b&&<span className="b2b">B2B</span>}</div>
+            <div style={{fontSize:12,color:'var(--muted)'}}>{o.items} szt. · {o.ship} · <b style={{color:'var(--ink)'}}>{zl(o.sum)}</b></div>
+            {o.miss&&<div className="miss">⚠ {o.miss}</div>}
+            {i<4&&<button className={'act'+(i===3?' alt':'')} onClick={()=>{adv(o);if(i>0)flash(`${o.no} → ${STAGES[i+1]}${i===2?' · klient dostał maila z numerem przesyłki':''}`)}}>{ACT[i]}</button>}
+          </div>)}</div>)}</div>
+      </>
+      :view==='przyjecie'?<>
+        <h1>Przyjmij towar</h1>
+        <div className="panelgrid"><div className="card"><h3>Skanuj lub wpisz EAN</h3>
+          <div style={{display:'flex',gap:8}}><input value={ean} onChange={e=>setEan(e.target.value)} placeholder="np. 5901234123457" style={{flex:1,border:'1px solid #ddd',padding:10,borderRadius:4}}/><input type="number" value={qty} onChange={e=>setQty(+e.target.value)} style={{width:80,border:'1px solid #ddd',padding:10,borderRadius:4}}/>
+            <button className="btn btn-dark" style={{padding:'10px 18px'}} onClick={()=>{const p=PRODUCTS.find(x=>x.code===ean.trim())||PRODUCTS[Math.floor(Math.random()*PRODUCTS.length)];setRecv(r=>[{p,q:qty},...r]);setEan('')}}>Dodaj</button></div>
+          <p style={{fontSize:12,color:'var(--muted)',marginTop:8}}>W makiecie dowolny tekst dodaje przykładowy produkt.</p>
+          <table className="t" style={{marginTop:14}}><thead><tr><th>Produkt</th><th>Ilość</th><th>Stan po</th><th>Lokalizacja</th></tr></thead><tbody>{recv.map((r,i)=><tr key={i}><td>{r.p.name}</td><td>+{r.q}</td><td>{r.p.stock+r.q}</td><td>R{(r.p.id%6)+1}-P{(r.p.id%3)+1}</td></tr>)}</tbody></table>
+          {recv.length>0&&<button className="btn btn-bordo" style={{marginTop:14}} onClick={()=>{flash(`Przyjęto ${recv.length} pozycji — stany zaktualizowane w sklepie i Subiekcie`);setRecv([])}}>Zatwierdź przyjęcie</button>}
+        </div>
+        <div className="card"><h3>Jak to działa</h3><ol style={{paddingLeft:18,color:'var(--muted)',lineHeight:1.9}}><li>Skanujesz kod z kartonu czytnikiem lub telefonem</li><li>Wpisujesz ilość</li><li>Zatwierdzasz — stan rośnie w sklepie od razu</li><li>Historia: kto, kiedy, ile (do inwentaryzacji)</li></ol></div></div>
+      </>
+      :view==='stany'?<>
+        <h1>Stany i lokalizacje</h1>
+        <div className="card" style={{marginTop:20}}><h3>Kończy się (poniżej 6 szt.)</h3><table className="t"><thead><tr><th></th><th>Produkt</th><th>EAN</th><th>Stan</th><th>Lokalizacja</th><th></th></tr></thead><tbody>
+          {low.map(p=><tr key={p.id}><td style={{width:44}}><div style={{width:36,height:36}}><Art type={p.type} color={p.color}/></div></td><td>{p.name}</td><td>{p.code}</td><td style={{color:p.stock?'var(--warn)':'#a33',fontWeight:600}}>{p.stock}</td><td>R{(p.id%6)+1}-P{(p.id%3)+1}</td><td><button className="link" onClick={()=>flash('Dodano do listy zamówień u dostawcy')}>Zamów u dostawcy</button></td></tr>)}</tbody></table></div>
+      </>
+      :view==='firmy'?<>
+        <h1>Konta firmowe do akceptacji</h1>
+        <div className="card" style={{marginTop:20}}><table className="t"><thead><tr><th>Firma</th><th>NIP</th><th>Rodzaj</th><th>Biała lista VAT</th><th></th></tr></thead><tbody>
+          {[['Kwiaciarnia Stokrotka','8271122334','kwiaciarnia'],['Dekoracje Ślubne Anna','5551239876','dekorator']].map(([n,nip,r])=><tr key={nip}><td>{n}</td><td>{nip}</td><td>{r}</td><td style={{color:'var(--ok)'}}>✓ czynny podatnik</td><td><button className="btn btn-dark" style={{padding:'6px 12px'}} onClick={()=>flash(`Konto ${n} aktywne — klient dostał maila`)}>Akceptuj</button></td></tr>)}</tbody></table></div>
+      </>
+      :<><h1>Produkty</h1><div className="card" style={{marginTop:20}}><h3>Import z arkusza</h3><p style={{color:'var(--muted)'}}>Wgraj uzupełniony szablon Excel i folder zdjęć (nazwy = EAN). Import tworzy lub aktualizuje produkty, kadruje zdjęcia i przypisuje kategorie.</p><button className="btn btn-dark" style={{marginTop:14}} onClick={()=>flash('Zaimportowano 86 produktów, 3 do sprawdzenia (brak zdjęcia)')}>Wgraj plik (demo)</button></div></>}
+    </main>
+    {toast&&<div className="toast">{toast}</div>}
+  </div>;
+}
+
+/* ---------- aplikacja ---------- */
+function App(){
+  const route=useHash();
+  const [mode,setModeS]=useState(()=>{try{return localStorage.getItem('dk-mode')||'b2c'}catch(e){return 'b2c'}});
+  const setMode=m=>{setModeS(m);try{localStorage.setItem('dk-mode',m)}catch(e){}};
+  const [cart,setCart]=useState([]); const [open,setOpen]=useState(false); const [toast,setToast]=useState('');
+  const [newOrders,setNewOrders]=useState([]); const [lastNo,setLastNo]=useState('');
+  useEffect(()=>{ if(mode==='b2b') setCart(c=>c.map(l=>{const p=PRODUCTS.find(x=>x.id===l.id);return {...l,q:Math.max(p.pack,Math.ceil(l.q/p.pack)*p.pack)}})) },[mode]);
+  const add=(p,q)=>{setCart(c=>{const f=c.find(l=>l.id===p.id);return f?c.map(l=>l.id===p.id?{...l,q:l.q+q}:l):[...c,{id:p.id,q}]});setOpen(true)};
+  const setQty=(id,q)=>setCart(c=>q<=0?c.filter(l=>l.id!==id):c.map(l=>l.id===id?{...l,q}:l));
+  const placeOrder=(sum,ship)=>{const no='DK-'+(1049+newOrders.length);setNewOrders(o=>[{no,who:mode==='b2b'?'Kwiaciarnia Róża s.c.':'Klient demo',b2b:mode==='b2b',sum,items:cart.reduce((s,l)=>s+l.q,0),ship:{paczkomat:'Paczkomat',kurier:'Kurier',odbior:'Odbiór osobisty'}[ship],stage:0,t:'przed chwilą'},...o]);setLastNo(no);setCart([]);go('/dziekujemy')};
+  const count=cart.reduce((s,l)=>s+l.q,0);
+  const parts=route.split('/').map(decodeURIComponent);
+  let page;
+  if(route.startsWith('/panel')) page=null;
+  else if(parts[1]==='kategoria') page=<Listing mode={mode} add={add} catId={parts[2]} sub={parts[3]}/>;
+  else if(parts[1]==='kolekcja') page=<Listing mode={mode} add={add} collectionId={parts[2]}/>;
+  else if(parts[1]==='szukaj') page=<Listing mode={mode} add={add} search={parts[2]||''}/>;
+  else if(parts[1]==='kolekcje') page=<Collections/>;
+  else if(parts[1]==='produkt') page=<Product id={parts[2]} mode={mode} add={add}/>;
+  else if(parts[1]==='kasa') page=<Checkout cart={cart} setQty={setQty} mode={mode} placeOrder={placeOrder}/>;
+  else if(parts[1]==='dziekujemy') page=<Done no={lastNo}/>;
+  else if(parts[1]==='dla-firm') page=<B2B mode={mode} setMode={setMode}/>;
+  else if(parts[1]==='historia') page=<Story/>;
+  else page=<Home mode={mode} add={add}/>;
+  const demo=<div className="demo"><span>Podgląd jako</span>
+    <button className={!route.startsWith('/panel')&&mode==='b2c'?'on':''} onClick={()=>{setMode('b2c');if(route.startsWith('/panel'))go('/')}}>Klient</button>
+    <button className={!route.startsWith('/panel')&&mode==='b2b'?'on':''} onClick={()=>{setMode('b2b');if(route.startsWith('/panel'))go('/')}}>Firma B2B</button>
+    <button className={route.startsWith('/panel')?'on':''} onClick={()=>go('/panel')}>Panel obsługi</button></div>;
+  if(route.startsWith('/panel')) return <><Panel extra={newOrders}/>{demo}</>;
+  return <>
+    <Header mode={mode} count={count} openCart={()=>setOpen(true)} route={route}/>
+    <main>{page}</main>
+    <Footer/>
+    <Drawer open={open} close={()=>setOpen(false)} cart={cart} setQty={setQty} mode={mode}/>
+    {demo}
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
