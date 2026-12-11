@@ -366,7 +366,8 @@ $('save').onclick = async () => {
   catch (e) { $('f-err').textContent = 'Nie udało się zapisać na telefonie – spróbuj ponownie.'; return; }
   toast('✓ Dodano – możesz robić kolejny');
   if (navigator.vibrate) navigator.vibrate(60);
-  bumpDay(); resetForm(); pump();
+  bumpDay(); resetForm();
+  if (pumping) qAll().then(j => renderQueue(j.length, true)); else pump();
 };
 
 let pumping = false, retryT = null, lastErr = '';
