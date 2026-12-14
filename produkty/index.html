@@ -41,6 +41,9 @@
   .qty { display:flex; align-items:stretch; gap:8px; }
   .qty button { width:58px; flex:none; font-size:26px; border-radius:12px; border:1.5px solid var(--line); background:#fff; color:var(--brown); }
   .qty input { text-align:center; }
+  .price { position:relative; }
+  .price input { padding-right:46px; }
+  .price span { position:absolute; right:16px; top:50%; transform:translateY(-50%); color:var(--brown); font-weight:600; pointer-events:none; }
   .ean { display:flex; gap:8px; }
   .ean input { flex:1; min-width:0; letter-spacing:.5px; }
   .ean button { flex:none; width:auto; padding:0 18px; }
@@ -107,6 +110,12 @@
     <button type="button" data-q="-1">−</button>
     <input id="qty" type="number" inputmode="numeric" min="0" placeholder="–">
     <button type="button" data-q="1">+</button>
+  </div>
+
+  <label class="f" for="price">Cena <small>(opcjonalnie)</small></label>
+  <div class="price">
+    <input id="price" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="np. 49,99">
+    <span>zł</span>
   </div>
 
   <label class="f" for="ean">Kod kreskowy <small>(opcjonalnie)</small></label>
@@ -361,7 +370,7 @@ $('save').onclick = async () => {
   $('f-err').textContent = '';
   if (!photos.length) { $('f-err').textContent = 'Dodaj przynajmniej jedno zdjęcie.'; return window.scrollTo({ top: 0, behavior: 'smooth' }); }
   if (!name) { $('f-err').textContent = 'Wpisz nazwę produktu.'; return $('name').focus(); }
-  const job = { clientId: newId(), created: Date.now(), who: store.who, name, qty: $('qty').value.trim(), ean: $('ean').value.trim(), photos: photos.map(p => p.blob) };
+  const job = { clientId: newId(), created: Date.now(), who: store.who, name, qty: $('qty').value.trim(), price: $('price').value.trim(), ean: $('ean').value.trim(), photos: photos.map(p => p.blob) };
   try { await qAdd(job); }
   catch (e) { $('f-err').textContent = 'Nie udało się zapisać na telefonie – spróbuj ponownie.'; return; }
   toast('✓ Dodano – możesz robić kolejny');
@@ -381,7 +390,7 @@ async function pump() {
       const data = await Promise.all(j.photos.map(async b => ({ type: 'image/jpeg', data: await b64(b) })));
       let r;
       try {
-        r = await apiPost({ clientId: j.clientId, who: j.who, name: j.name, qty: j.qty, ean: j.ean, photos: data });
+        r = await apiPost({ clientId: j.clientId, who: j.who, name: j.name, qty: j.qty, price: j.price || '', ean: j.ean, photos: data });
       } catch (e) { throw new Error('brak połączenia'); }
       if (!r.ok) {
         if (r.error === 'PIN') throw new Error('zły PIN – kliknij swoje imię u góry');
@@ -417,7 +426,7 @@ window.addEventListener('beforeunload', e => { if ($('queue').classList.contains
 
 function resetForm() {
   photos.forEach(p => URL.revokeObjectURL(p.url)); photos = []; renderPhotos();
-  $('name').value = ''; $('qty').value = ''; $('ean').value = ''; $('ean-warn').classList.add('hidden');
+  $('name').value = ''; $('qty').value = ''; $('price').value = ''; $('ean').value = ''; $('ean-warn').classList.add('hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 let toastT;
