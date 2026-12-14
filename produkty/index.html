@@ -203,8 +203,9 @@ async function refreshStat() {
   const today = new Date().toISOString().slice(0, 10);
   const mine = JSON.parse(localStorage.getItem('dkp-day') || '{}');
   const n = mine.d === today ? mine.n : 0;
-  $('stat').textContent = n ? `Dzisiaj dodałeś/aś z tego telefonu: ${n}` : '';
-  try { const r = await apiGet({ action: 'stats' }); if (r.ok) $('stat').textContent += (n ? ' · ' : '') + `Razem w bazie: ${r.total}`; } catch (e) {}
+  const base = n ? `Dzisiaj dodałeś/aś z tego telefonu: ${n}` : '';
+  $('stat').textContent = base;
+  try { const r = await apiGet({ action: 'stats' }); if (r.ok) $('stat').textContent = base + (n ? ' · ' : '') + `Razem w bazie: ${r.total}`; } catch (e) {}
 }
 function bumpDay() {
   const today = new Date().toISOString().slice(0, 10);
